@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shuvo — Logo Designer, Website Designer & 3D Model Designer. Explore selected creative work and contact Shuvo for your next project." />
+  <title>Shuvo — Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080808;--panel:#111;--text:#f5f5f5;--muted:#9d9d9d;--line:#242424;--red:#ff2b2b;--red2:#c90000;--max:1180px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
+    nav{position:fixed;top:0;left:0;right:0;z-index:15;background:rgba(8,8,8,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:'Space Grotesk';font-size:22px;font-weight:700;letter-spacing:-.04em}.brand span{color:var(--red)}
+    .nav-links{display:flex;gap:30px;color:#bbb;font-size:14px}.nav-links a{transition:.2s}.nav-links a:hover{color:#fff}
+    .nav-cta{border:1px solid #333;border-radius:999px;padding:10px 17px;font-size:13px;font-weight:700;transition:.25s}.nav-cta:hover{border-color:var(--red);background:var(--red)}
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 0 80px;overflow:hidden}
+    .glow{position:absolute;width:600px;height:600px;border-radius:50%;right:-220px;top:60px;background:radial-gradient(circle,rgba(255,20,20,.20),transparent 65%);filter:blur(10px)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#bbb;font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:24px}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+    h1{font-family:'Space Grotesk';font-size:clamp(58px,8vw,108px);line-height:.92;letter-spacing:-.065em;max-width:850px}h1 em{font-style:normal;color:var(--red)}
+    .hero p{color:var(--muted);font-size:18px;max-width:620px;margin:28px 0 34px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:14px 20px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #333;transition:.25s}.btn.primary{background:var(--red);border-color:var(--red)}.btn.primary:hover{background:#fff;color:#000;border-color:#fff}.btn.secondary:hover{border-color:#777}
+    .hero-card{position:relative;border:1px solid #2a2a2a;border-radius:28px;padding:18px;background:linear-gradient(145deg,#161616,#0c0c0c);box-shadow:0 30px 100px rgba(0,0,0,.55);transform:rotate(2deg)}
+    .hero-card img{aspect-ratio:1/1;object-fit:cover;border-radius:18px}.card-label{display:flex;justify-content:space-between;padding:16px 4px 3px;color:#aaa;font-size:12px}.card-label b{color:#fff}
+    section{padding:110px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}.kicker{color:var(--red);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}.section-head h2{font-family:'Space Grotesk';font-size:clamp(38px,5vw,65px);letter-spacing:-.05em;line-height:1}.section-head p{color:var(--muted);max-width:420px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;min-height:230px;transition:.3s}.service:hover{transform:translateY(-5px);border-color:#444}.num{font-family:'Space Grotesk';color:#555;font-size:13px}.service h3{font-family:'Space Grotesk';font-size:25px;margin:48px 0 10px}.service p{color:var(--muted);font-size:14px}
+    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.work{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#101010;transition:.3s}.work:hover{transform:translateY(-6px);border-color:#444}.work-media{background:#151515;aspect-ratio:1.08/1;overflow:hidden}.work-media img{width:100%;height:100%;object-fit:cover;transition:.6s}.work:hover img{transform:scale(1.025)}.work-info{padding:20px 22px 23px;display:flex;justify-content:space-between;gap:20px}.work-info h3{font-family:'Space Grotesk';font-size:21px}.work-info p{font-size:13px;color:var(--muted);margin-top:4px}.tag{font-size:11px;color:#ccc;border:1px solid #333;border-radius:99px;padding:6px 9px;height:max-content;white-space:nowrap}
+    .about{background:#f4f4f4;color:#0a0a0a}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.about h2{font-family:'Space Grotesk';font-size:clamp(40px,5vw,70px);letter-spacing:-.06em;line-height:.95}.about-copy{font-size:19px;line-height:1.65;max-width:650px}.about-copy p+p{margin-top:18px;color:#555}.skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.skill{padding:8px 12px;border:1px solid #ccc;border-radius:999px;font-size:12px}
+    .contact{padding-bottom:60px}.contact-box{border:1px solid #292929;border-radius:28px;padding:55px;display:flex;align-items:center;justify-content:space-between;gap:40px;background:radial-gradient(circle at 85% 20%,rgba(255,30,30,.16),transparent 35%),#101010}.contact-box h2{font-family:'Space Grotesk';font-size:clamp(42px,6vw,78px);letter-spacing:-.06em;line-height:.95}.contact-box p{color:var(--muted);margin-top:16px}.contact-links{display:flex;flex-direction:column;gap:10px;min-width:250px}.contact-link{border:1px solid #333;border-radius:11px;padding:14px 17px;font-size:14px;font-weight:700;transition:.2s}.contact-link:hover{border-color:var(--red);background:var(--red)}
+    footer{border-top:1px solid #1f1f1f;padding:24px 0 34px;color:#666;font-size:12px;display:flex;justify-content:space-between;gap:20px}.footer-name{color:#aaa}
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:850px){.nav-links{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-card{max-width:520px;margin:0 auto;transform:none}.hero{padding-top:120px}.services{grid-template-columns:1fr}.work-grid{grid-template-columns:1fr}.contact-box{padding:34px;flex-direction:column;align-items:flex-start}.contact-links{width:100%}.section-head{display:block}.section-head p{margin-top:18px}}
+    @media(max-width:520px){.wrap{width:min(calc(100% - 28px),var(--max))}section{padding:80px 0}.nav-inner{height:66px}.nav-cta{padding:8px 12px}.hero p{font-size:16px}.work-info{display:block}.tag{display:inline-block;margin-top:12px}.contact-box{border-radius:20px}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <nav><div class="wrap nav-inner"><a class="brand" href="#top">SHUVO<span>.</span></a><div class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></div><a class="nav-cta" href="#contact">Let's work</a></div></nav>
+
+  <main id="top">
+    <section class="hero"><div class="glow"></div><div class="wrap hero-grid">
+      <div class="reveal"><div class="eyebrow"><span class="dot"></span> Independent creative designer</div><h1>Design that makes your <em>brand</em> impossible to ignore.</h1><p>I’m Shuvo — a logo designer, website designer and 3D model designer creating bold visual identities and digital experiences for people, creators and brands.</p><div class="actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn secondary" href="#contact">Start a project</a></div></div>
+      <div class="hero-card reveal"><img src="assets/shuvo-logo-project.png" alt="Selected logo design project by Shuvo"><div class="card-label"><span>Featured work</span><b>Brand Identity</b></div></div>
+    </div></section>
+
+    <section id="services"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">What I do</div><h2>Three skills.<br>One creative mind.</h2></div><p>From a memorable logo to a complete website or a 3D asset, I focus on clean visuals, strong concepts and work that feels built for the internet.</p></div>
+      <div class="services"><article class="service reveal"><span class="num">01</span><h3>Logo Design</h3><p>Original logos, gaming identities, creator branding and visual systems designed to stay recognizable.</p></article><article class="service reveal"><span class="num">02</span><h3>Website Design</h3><p>Modern, responsive website designs with strong hierarchy, smooth interactions and conversion-focused layouts.</p></article><article class="service reveal"><span class="num">03</span><h3>3D Modeling</h3><p>Stylized and product-focused 3D assets for games, brands, presentations and digital content.</p></article></div>
+    </div></section>
+
+    <section id="work"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Selected work</div><h2>A few things<br>I’ve made.</h2></div><p>These are the first projects in the portfolio. More work can be added anytime by dropping new images into the <b>assets</b> folder.</p></div>
+      <div class="work-grid">
+        <article class="work reveal"><div class="work-media"><img src="assets/shuvo-logo-project.png" alt="Shuvo personal logo illustration project"></div><div class="work-info"><div><h3>Shuvo — Personal Identity</h3><p>Character logo / Creator branding</p></div><span class="tag">Logo Design</span></div></article>
+        <article class="work reveal"><div class="work-media"><img src="assets/poxel-studios-project.jpg" alt="Poxel Studios Roblox gaming brand logo project"></div><div class="work-info"><div><h3>Poxel Studios</h3><p>Gaming / Roblox studio identity</p></div><span class="tag">Brand Identity</span></div></article>
+      </div>
+    </div></section>
+
+    <section class="about" id="about"><div class="wrap about-grid"><div class="reveal"><div class="kicker">About Shuvo</div><h2>I turn ideas into visuals people remember.</h2></div><div class="about-copy reveal"><p>I’m Shuvo, a creative designer who works across logo design, website design and 3D modeling. I like taking a rough idea and turning it into something polished, expressive and ready to use.</p><p>Whether you’re starting a brand, launching a website, building a game project or creating content, I can help shape the visual side from concept to final design.</p><div class="skills"><span class="skill">Logo Design</span><span class="skill">Branding</span><span class="skill">Web Design</span><span class="skill">UI Design</span><span class="skill">3D Modeling</span><span class="skill">Creative Direction</span></div></div></div></section>
+
+    <section class="contact" id="contact"><div class="wrap"><div class="contact-box reveal"><div><div class="kicker">Have a project?</div><h2>Let’s make<br>something <span style="color:var(--red)">great.</span></h2><p>Tell me what you’re building and let’s talk about the design.</p></div><div class="contact-links"><a class="contact-link" href="tel:+916291841811">📞 6291841811</a><a class="contact-link" href="https://wa.me/916291841811" target="_blank" rel="noopener">💬 WhatsApp me</a><a class="contact-link" href="mailto:hello@shuvodesign.com">✉ Email me</a></div></div></div></section>
+  </main>
+  <div class="wrap"><footer><span>© <span id="year"></span> <span class="footer-name">Shuvo</span>. All rights reserved.</span><span>Logo · Web · 3D</span></footer></div>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
